@@ -28,6 +28,10 @@ Tell your AI what you want to *hear* — and watch it happen in a full interacti
 
 No blind edits. No "trust me" button. **You see every change, approve it, and it's verified and reversible.**
 
+> [!NOTE]
+> **What this is (and isn't):** This is **not** a text-to-audio song or AI vocal generator (it does not synthesize finished MP3/WAV songs or AI singing voices from a prompt like Suno or Udio).
+> It is an **AI-assisted DAW copilot for FL Studio**: it writes and edits **MIDI notes, drum patterns, mixer routing, plugin parameters, arrangement plans, and 3D spatial beds/objects**, and **analyzes your own recorded vocals, stems, and mixes** via local DSP and optional Gemini multimodal listening.
+
 ## Why You'll Love It
 
 - **A real studio, not a chat log** — Pattern Lab, Piano Roll, Intelligent Mixer, Sound Design, Arrangement, Spatial Renderer, and Sample Browser as one interactive app, in Dark or Light mode, inline or fullscreen.
