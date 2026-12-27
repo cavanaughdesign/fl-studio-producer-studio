@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build server and MCP App UI
+        run: npm run build
+
+      - name: Typecheck UI
+        run: npm run typecheck:ui
+
+      - name: Run automated test suite
+        run: npm test
+
+      - name: Compile Python scripts
+        run: python -m py_compile fl_controller/device_FLStudioMCP.py scripts/ComposeWithLLM.pyscript dsp/analyze.py
+
+      - name: Lint Python DSP helper with ruff
+        run: |
+          pip install ruff
+          ruff check dsp/analyze.py

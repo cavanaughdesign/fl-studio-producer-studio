@@ -1,0 +1,467 @@
+{
+  "generated_at": "2026-12-27T01:51:58.285314+00:00",
+  "target_path": "C:\\Users\\Admin\\Downloads\\fl-studio-mcp-main\\fl-studio-mcp-main",
+  "diff_ref": null,
+  "summary": {
+    "total_source_files": 86,
+    "total_source_loc": 25437,
+    "test_files": 10,
+    "test_loc": 1531,
+    "recommended_review_mode": "Full Mode",
+    "recommended_stack_references": [
+      "references/stacks/python.md",
+      "references/stacks/node_ts.md"
+    ]
+  },
+  "languages": {
+    "PowerShell": {
+      "files": 2,
+      "loc": 252,
+      "test_files": 0
+    },
+    "Shell": {
+      "files": 3,
+      "loc": 445,
+      "test_files": 0
+    },
+    "TypeScript": {
+      "files": 65,
+      "loc": 21090,
+      "test_files": 10
+    },
+    "Python": {
+      "files": 15,
+      "loc": 3631,
+      "test_files": 0
+    },
+    "JavaScript": {
+      "files": 1,
+      "loc": 19,
+      "test_files": 0
+    }
+  },
+  "manifests_and_lockfiles": [
+    "package-lock.json (Node.js Lockfile (package-lock.json))",
+    "package.json (Node.js (package.json))",
+    "pyproject.toml (Python (pyproject.toml))"
+  ],
+  "ci_cd_configs": [
+    ".github/workflows/ci.yml"
+  ],
+  "pattern_hit_counts": {
+    "PERF-PAT-SYNC-IN-NODE": 15,
+    "SEC-PAT-EVAL": 6
+  },
+  "pattern_hits": [
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/bridge/fl-bridge.ts:135",
+      "snippet": "if (fs.existsSync(this.eventsFile)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/bridge/fl-bridge.ts:137",
+      "snippet": "this.lastEventOffset = fs.statSync(this.eventsFile).size;"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/bridge/fl-bridge.ts:569",
+      "snippet": "request_file_exists: fs.existsSync(this.prRequestFile),"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/bridge/fl-bridge.ts:570",
+      "snippet": "state_file_exists: fs.existsSync(this.prStateFile),"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/audio-analysis.ts:466",
+      "snippet": "if (fs.existsSync(scriptPath)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:69",
+      "snippet": "if (!fs.existsSync(target)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:71",
+      "snippet": "fs.writeFileSync(target, wav);"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:79",
+      "snippet": "if (!fs.existsSync(absDir)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:86",
+      "snippet": "for (const entry of fs.readdirSync(d, { withFileTypes: true })) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:111",
+      "snippet": "const buf = fs.readFileSync(abs);"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:190",
+      "snippet": "const wav = parseWavBuffer(fs.readFileSync(safeSrcPath));"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/engines/sample-library.ts:225",
+      "snippet": "fs.writeFileSync(outPath, encodeWav16(trimmed, wav.sampleRate));"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:40",
+      "snippet": "this.db.exec('PRAGMA journal_mode = WAL;');"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:42",
+      "snippet": "this.db.exec('PRAGMA foreign_keys = ON;');"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:64",
+      "snippet": "this.db.exec(`"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:184",
+      "snippet": "this.db.exec('ALTER TABLE tasks ADD COLUMN principal TEXT;');"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:186",
+      "snippet": "this.db.exec(`"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "server/persistence/store.ts:197",
+      "snippet": "this.db.exec(`"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/server/runtime.ts:30",
+      "snippet": "if (fs.existsSync(c)) return c;"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/server/standalone-ui.ts:57",
+      "snippet": "if (fs.existsSync(c)) return c;"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "server/shared/path-guard.ts:137",
+      "snippet": "const stat = fs.statSync(filePath);"
+    }
+  ],
+  "comprehension_signals": {
+    "has_adr_or_architecture_docs": true,
+    "architecture_docs": [
+      "docs/architecture.md"
+    ],
+    "opaque_hotspot_count": 32,
+    "opaque_hotspots": [
+      {
+        "path": "server/engines/spatial-engine.ts",
+        "loc": 1533,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0424,
+        "max_indent_depth": 5,
+        "reasons": [
+          "oversized module (1533 LOC)"
+        ]
+      },
+      {
+        "path": "server/bridge/simulator-bridge.ts",
+        "loc": 1214,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0138,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (1214 LOC)",
+          "low explanatory comment density (1.4%)"
+        ]
+      },
+      {
+        "path": "fl_controller/device_FLStudioMCP.py",
+        "loc": 1164,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.0489,
+        "max_indent_depth": 7,
+        "reasons": [
+          "oversized module (1164 LOC)",
+          "deep nesting (indent depth 7)"
+        ]
+      },
+      {
+        "path": "ui/src/components/SpatialRenderer.tsx",
+        "loc": 1151,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0196,
+        "max_indent_depth": 6,
+        "reasons": [
+          "oversized module (1151 LOC)",
+          "low explanatory comment density (2.0%)",
+          "deep nesting (indent depth 6)"
+        ]
+      },
+      {
+        "path": "server/engines/audio-analysis.ts",
+        "loc": 865,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0323,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (865 LOC)"
+        ]
+      },
+      {
+        "path": "server/persistence/store.ts",
+        "loc": 812,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0147,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (812 LOC)",
+          "low explanatory comment density (1.5%)"
+        ]
+      },
+      {
+        "path": "server/server/tools/app-internal.ts",
+        "loc": 660,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (660 LOC)",
+          "low explanatory comment density (0.0%)"
+        ]
+      },
+      {
+        "path": "server/bridge/fl-bridge.ts",
+        "loc": 578,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0279,
+        "max_indent_depth": 4,
+        "reasons": [
+          "oversized module (578 LOC)",
+          "low explanatory comment density (2.8%)"
+        ]
+      },
+      {
+        "path": "server/shared/types.ts",
+        "loc": 547,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.008,
+        "max_indent_depth": 1,
+        "reasons": [
+          "oversized module (547 LOC)"
+        ]
+      },
+      {
+        "path": "server/server/tools/arrangement.ts",
+        "loc": 489,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.0127,
+        "max_indent_depth": 4,
+        "reasons": [
+          "oversized module (489 LOC)"
+        ]
+      },
+      {
+        "path": "server/engines/change-planner.ts",
+        "loc": 484,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.013,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (484 LOC)"
+        ]
+      },
+      {
+        "path": "server/server/tools/channels.ts",
+        "loc": 469,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.0424,
+        "max_indent_depth": 2,
+        "reasons": [
+          "oversized module (469 LOC)"
+        ]
+      },
+      {
+        "path": "server/server/tools/studio.ts",
+        "loc": 468,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0134,
+        "max_indent_depth": 2,
+        "reasons": [
+          "oversized module (468 LOC)",
+          "low explanatory comment density (1.3%)"
+        ]
+      },
+      {
+        "path": "server/server/tools/plugins.ts",
+        "loc": 447,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.0255,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (447 LOC)"
+        ]
+      },
+      {
+        "path": "ui/src/audio/spatialAudioEngine.ts",
+        "loc": 424,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0438,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (424 LOC)"
+        ]
+      },
+      {
+        "path": "ui/src/components/PianoRoll.tsx",
+        "loc": 422,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0206,
+        "max_indent_depth": 5,
+        "reasons": [
+          "oversized module (422 LOC)",
+          "low explanatory comment density (2.1%)"
+        ]
+      },
+      {
+        "path": "src/fl_studio_mcp/tools/channels.py",
+        "loc": 408,
+        "critical_path": false,
+        "has_header_doc": true,
+        "comment_ratio": 0.1204,
+        "max_indent_depth": 6,
+        "reasons": [
+          "oversized module (408 LOC)",
+          "deep nesting (indent depth 6)"
+        ]
+      },
+      {
+        "path": "ui/src/App.tsx",
+        "loc": 399,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0,
+        "max_indent_depth": 5,
+        "reasons": [
+          "oversized module (399 LOC)",
+          "low explanatory comment density (0.0%)"
+        ]
+      },
+      {
+        "path": "server/engines/music-theory.ts",
+        "loc": 398,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0107,
+        "max_indent_depth": 2,
+        "reasons": [
+          "oversized module (398 LOC)",
+          "low explanatory comment density (1.1%)"
+        ]
+      },
+      {
+        "path": "server/bridge/bridge-manager.ts",
+        "loc": 393,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0194,
+        "max_indent_depth": 4,
+        "reasons": [
+          "oversized module (393 LOC)",
+          "low explanatory comment density (1.9%)"
+        ]
+      }
+    ]
+  }
+}

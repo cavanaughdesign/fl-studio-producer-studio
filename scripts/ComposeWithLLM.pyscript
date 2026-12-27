@@ -1,0 +1,228 @@
+"""
+ComposeWithLLM - FL Studio Piano Roll Script for FL Studio Producer Studio (MCP v2)
+
+Supports:
+- Envelope format: { "request_id": "...", "operations": [...] }
+- Backward-compatible legacy formats: list of requests or single request dict
+- Operations: clear, replace_notes, add_notes, add_chord, delete_notes, export_state
+- Full note attributes preserved (midi, time, duration, velocity, pan, color, fcut, fres, slide, porta, pitchofs, selected, muted)
+- Atomic writes (.tmp + os.replace) for piano_roll_state.json and mcp_response.json
+- Verification metadata: request_id, state_hash, note_count, notes_added, notes_deleted, timestamp
+"""
+
+import flpianoroll as flp
+import hashlib
+import json
+import os
+import time
+
+
+def get_script_dir():
+    return os.path.expanduser("~/Documents/Image-Line/FL Studio/Settings/Piano roll scripts")
+
+
+REQUEST_FILE = os.path.join(get_script_dir(), "mcp_request.json")
+RESPONSE_FILE = os.path.join(get_script_dir(), "mcp_response.json")
+STATE_FILE = os.path.join(get_script_dir(), "piano_roll_state.json")
+
+
+def _atomic_write_json(path, payload):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+    os.replace(tmp, path)
+
+
+def _snapshot_notes():
+    notes_data = []
+    ppq = flp.score.PPQ
+    for i in range(flp.score.noteCount):
+        note = flp.score.getNote(i)
+        notes_data.append({
+            "number": note.number,
+            "midi": note.number,
+            "time": round(note.time / ppq, 6) if ppq > 0 else 0,
+            "time_ticks": note.time,
+            "duration": round(note.length / ppq, 6) if ppq > 0 else 0,
+            "length_ticks": note.length,
+            "velocity": round(float(note.velocity), 4),
+            "pan": round(float(note.pan), 4),
+            "color": note.color,
+            "fcut": round(float(note.fcut), 4),
+            "fres": round(float(note.fres), 4),
+            "slide": bool(note.slide),
+            "porta": bool(note.porta),
+            "pitchofs": note.pitchofs,
+            "selected": bool(note.selected),
+            "muted": bool(note.muted),
+        })
+    return ppq, notes_data
+
+
+def _compute_state_hash(notes_data):
+    canonical = [
+        (n["midi"], round(n["time"], 4), round(n["duration"], 4), round(n["velocity"], 3))
+        for n in sorted(notes_data, key=lambda x: (x["time"], x["midi"], x["duration"]))
+    ]
+    return hashlib.sha256(json.dumps(canonical).encode("utf-8")).hexdigest()[:16]
+
+
+def export_piano_roll_state(request_id=None):
+    ppq, notes_data = _snapshot_notes()
+    state_hash = _compute_state_hash(notes_data)
+    export_data = {
+        "ppq": ppq,
+        "noteCount": len(notes_data),
+        "state_hash": state_hash,
+        "request_id": request_id,
+        "timestamp": time.time(),
+        "notes": notes_data,
+    }
+    _atomic_write_json(STATE_FILE, export_data)
+    return export_data
+
+
+def _apply_note_props(midi_note, note_data, ppq, default_time=0.0, default_duration=1.0):
+    midi_note.number = int(note_data["midi"])
+    note_time = float(note_data.get("time", default_time + float(note_data.get("offset", 0))))
+    midi_note.time = max(0, int(round(ppq * note_time)))
+    note_duration = float(note_data.get("duration", default_duration))
+    midi_note.length = max(1, int(round(ppq * note_duration)))
+    midi_note.velocity = max(0.0, min(1.0, float(note_data.get("velocity", 0.8))))
+    if "pan" in note_data:
+        midi_note.pan = max(-1.0, min(1.0, float(note_data["pan"])))
+    if "color" in note_data:
+        midi_note.color = int(note_data["color"])
+    if "fcut" in note_data:
+        midi_note.fcut = float(note_data["fcut"])
+    if "fres" in note_data:
+        midi_note.fres = float(note_data["fres"])
+    if "slide" in note_data:
+        midi_note.slide = bool(note_data["slide"])
+    if "porta" in note_data:
+        midi_note.porta = bool(note_data["porta"])
+    if "pitchofs" in note_data:
+        midi_note.pitchofs = int(note_data["pitchofs"])
+    if "selected" in note_data:
+        midi_note.selected = bool(note_data["selected"])
+    if "muted" in note_data:
+        midi_note.muted = bool(note_data["muted"])
+
+
+def _clear_all():
+    count = flp.score.noteCount
+    for i in range(count - 1, -1, -1):
+        flp.score.deleteNote(i)
+    return count
+
+
+def _add_notes(notes, default_time=0.0, default_duration=1.0):
+    ppq = flp.score.PPQ
+    for note_data in notes:
+        midi_note = flp.Note()
+        _apply_note_props(midi_note, note_data, ppq, default_time, default_duration)
+        flp.score.addNote(midi_note)
+    return len(notes)
+
+
+def _delete_notes(notes_to_delete):
+    ppq = flp.score.PPQ
+    deleted_count = 0
+    criteria = [
+        {"midi": int(n["midi"]), "time": int(round(ppq * float(n["time"])))}
+        for n in notes_to_delete
+    ]
+    for i in range(flp.score.noteCount - 1, -1, -1):
+        note = flp.score.getNote(i)
+        for c in criteria:
+            if note.number == c["midi"] and abs(note.time - c["time"]) <= max(2, ppq // 64):
+                flp.score.deleteNote(i)
+                deleted_count += 1
+                break
+    return deleted_count
+
+
+def process_mcp_request():
+    if not os.path.exists(REQUEST_FILE):
+        return None, None
+
+    try:
+        with open(REQUEST_FILE, "r", encoding="utf-8") as f:
+            content = json.load(f)
+
+        request_id = None
+        if isinstance(content, dict) and "operations" in content:
+            request_id = content.get("request_id")
+            requests = content.get("operations", [])
+        elif isinstance(content, list):
+            requests = content
+        elif isinstance(content, dict) and content.get("action"):
+            request_id = content.get("request_id")
+            requests = [content]
+        else:
+            return None, request_id
+
+        if not requests:
+            return None, request_id
+
+        notes_added = 0
+        notes_deleted = 0
+
+        for request in requests:
+            action = request.get("action")
+            if action == "clear":
+                notes_deleted += _clear_all()
+            elif action == "replace_notes":
+                notes_deleted += _clear_all()
+                notes_added += _add_notes(request.get("notes", []))
+            elif action == "delete_notes":
+                notes_deleted += _delete_notes(request.get("notes", []))
+            elif action == "add_chord":
+                notes_added += _add_notes(
+                    request.get("notes", []),
+                    default_time=float(request.get("time", 0)),
+                    default_duration=float(request.get("duration", 1.0)),
+                )
+            elif action == "add_notes":
+                notes_added += _add_notes(request.get("notes", []))
+            elif action == "export_state":
+                pass
+
+        # Clear processed request queue atomically
+        _atomic_write_json(REQUEST_FILE, {"request_id": None, "operations": []})
+
+        return {
+            "request_id": request_id,
+            "status": "success",
+            "requests_processed": len(requests),
+            "notes_added": notes_added,
+            "notes_deleted": notes_deleted,
+            "timestamp": time.time(),
+        }, request_id
+
+    except Exception as e:
+        return {
+            "request_id": None,
+            "status": "error",
+            "message": str(e),
+            "timestamp": time.time(),
+        }, None
+
+
+def apply(form=None):
+    """AUTO MODE - Triggered via Ctrl+Alt+Y (Windows) or Cmd+Opt+Y (macOS)."""
+    result, request_id = process_mcp_request()
+    state = None
+    try:
+        state = export_piano_roll_state(request_id=request_id)
+    except Exception:
+        pass
+
+    if result:
+        if state:
+            result["note_count"] = state["noteCount"]
+            result["state_hash"] = state["state_hash"]
+        try:
+            _atomic_write_json(RESPONSE_FILE, result)
+        except Exception:
+            pass

@@ -1,0 +1,48 @@
+{
+  "name": "fl-studio-producer-ai-studio",
+  "version": "2.0.0",
+  "description": "FL Studio Producer AI Studio — AI-assisted music production MCP v2 server and interactive MCP App",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "fl-studio-mcp": "./dist/server/stdio.js",
+    "fl-studio-producer-ai-studio": "./dist/server/stdio.js"
+  },
+  "scripts": {
+    "build:skills": "node scripts/copy-skills.mjs",
+    "build:ui": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:ui && npm run build:server && npm run build:skills",
+    "typecheck:ui": "tsc -p tsconfig.ui.json --noEmit",
+    "start": "node dist/server/stdio.js",
+    "start:http": "node dist/server/http.js",
+    "dev": "tsx server/stdio.ts",
+    "dev:ui": "vite",
+    "test": "node --test --import tsx test/server.test.ts test/stdio.test.ts test/http.test.ts test/skills-tasks.test.ts test/engines.test.ts test/bridge.test.ts test/fullscreen-ui.test.ts test/hardening.test.ts test/spatial.test.ts test/gemini-vocal.test.ts",
+    "verify": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
